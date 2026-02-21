@@ -15,6 +15,10 @@ export default function TabLayout() {
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
         tabBarButton: HapticTab,
+        tabBarStyle: {
+          backgroundColor: colorScheme === 'dark' ? '#1A1A2E' : '#FFFFFF',
+          borderTopColor: colorScheme === 'dark' ? '#2A2A3E' : '#E5E7EB',
+        },
       }}>
       <Tabs.Screen
         name="index"
