@@ -1,37 +1,92 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
+import { View } from 'react-native';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import AiActive from '@/assets/navabar/Ai-active.svg';
+import AiInactive from '@/assets/navabar/Ai-incative.svg';
+import AnalyticsActive from '@/assets/navabar/Analytics-active.svg';
+import AnalyticsInactive from '@/assets/navabar/Analytics-inactive.svg';
+import HomeActive from '@/assets/navabar/home-active.svg';
+import HomeInactive from '@/assets/navabar/home-inactive.svg';
+import ProfileActive from '@/assets/navabar/Profile-active.svg';
+import ProfileInactive from '@/assets/navabar/Profile-incative.svg';
+import TransactionsActive from '@/assets/navabar/Transactions-active.svg';
+import TransactionsInactive from '@/assets/navabar/Transactions-inactive.svg';
+
+function TabBarIcon({ focused, ActiveIcon, InactiveIcon }: {
+  focused: boolean;
+  ActiveIcon: React.FC<{ width: number; height: number }>;
+  InactiveIcon: React.FC<{ width: number; height: number }>;
+}) {
+  return (
+    <View className="items-center justify-center" style={{ width: 48, height: 48 }}>
+      {focused ? (
+        <ActiveIcon width={48} height={44} />
+      ) : (
+        <InactiveIcon width={24} height={28} />
+      )}
+    </View>
+  );
+}
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarShowLabel: false,
         tabBarStyle: {
-          backgroundColor: colorScheme === 'dark' ? '#1A1A2E' : '#FFFFFF',
-          borderTopColor: colorScheme === 'dark' ? '#2A2A3E' : '#E5E7EB',
+          backgroundColor: '#D6F0FB',
+          borderTopWidth: 0,
+          height: 68,
+          marginHorizontal: 12,
+          marginBottom: 10,
+          borderRadius: 35,
+          paddingBottom: 0,
+          paddingTop: 0,
+          position: 'absolute',
+          elevation: 0,
+          shadowColor: 'transparent',
         },
-      }}>
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon focused={focused} ActiveIcon={HomeActive} InactiveIcon={HomeInactive} />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="transactions"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon focused={focused} ActiveIcon={TransactionsActive} InactiveIcon={TransactionsInactive} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="ai"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon focused={focused} ActiveIcon={AiActive} InactiveIcon={AiInactive} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="analytics"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon focused={focused} ActiveIcon={AnalyticsActive} InactiveIcon={AnalyticsInactive} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon focused={focused} ActiveIcon={ProfileActive} InactiveIcon={ProfileInactive} />
+          ),
         }}
       />
     </Tabs>
