@@ -18,11 +18,11 @@ function TabBarIcon({ focused, ActiveIcon, InactiveIcon }: {
   InactiveIcon: React.FC<{ width: number; height: number }>;
 }) {
   return (
-    <View className="items-center justify-center" style={{ width: 48, height: 48 }}>
+    <View className="items-center justify-center mt-20" style={{ width: 50, height: 51 }}>
       {focused ? (
-        <ActiveIcon width={48} height={44} />
+        <ActiveIcon width={50} height={47} />
       ) : (
-        <InactiveIcon width={24} height={28} />
+        <InactiveIcon width={27} height={30} />
       )}
     </View>
   );
@@ -35,13 +35,12 @@ export default function TabLayout() {
         headerShown: false,
         tabBarShowLabel: false,
         tabBarStyle: {
-          backgroundColor: '#D6F0FB',
+          backgroundColor: '#D4F6FFrrrr',
           borderTopWidth: 0,
-          height: 68,
-          marginHorizontal: 12,
-          marginBottom: 10,
+          height: 112,
+          marginHorizontal: 0,
+          marginBottom: 0,
           borderRadius: 35,
-          paddingBottom: 0,
           paddingTop: 0,
           position: 'absolute',
           elevation: 0,
