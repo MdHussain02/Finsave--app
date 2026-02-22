@@ -24,19 +24,19 @@ export function SavingsCard({
     expenseAmount,
 }: SavingsCardProps) {
     return (
-        <View className="bg-fin-main-blue rounded-3xl p-5 flex-row items-center mt-5 mx-4">
+        <View className="bg-fin-main-blue  p-5 flex-row items-center mt-5 mx-4 " style={{ borderRadius: 30 }}>
             {/* Savings circle */}
-            <View className="items-center mr-4">
+            <View className="items-center mr-4 ">
                 <CircularProgress
                     percentage={savingsPercentage}
                     label=""
                     icon={savingsIcon}
-                    size={80}
+                    size={60}
                 />
-                <Text className="text-xs text-white/80 mt-1 font-medium">{savingsLabel}</Text>
+                <Text className="text-sm text-[#091930] mt-1 font-medium text-center w-20">{savingsLabel}</Text>
             </View>
 
-            <View className="border-l border-white/30 h-16 mx-1" />
+            <View className="border-l border-white/30 h-20 mx-1" />
 
             {/* Revenue and expense */}
             <View className="flex-1 ml-2">

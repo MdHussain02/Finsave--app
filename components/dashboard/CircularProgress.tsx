@@ -25,7 +25,7 @@ export function CircularProgress({
     percentage,
     label,
     icon,
-    size = 70,
+    size = 60,
     strokeWidth = 3.5,
     trackColor = '#F1FFF3',
     progressColor = '#0068FF',
@@ -39,7 +39,7 @@ export function CircularProgress({
     const strokeDashoffset = circumference - (clamped / 100) * circumference;
 
     // Icon area dimensions (centred in the ring)
-    const iconSize = size * 0.42;
+    const iconSize = size * 60;
 
     return (
         <View style={{ width: size, height: size }}>
@@ -91,7 +91,7 @@ export function CircularProgress({
                 <View
                     style={{
                         position: 'absolute',
-                        top: (size - iconSize) / 2 - size * 0.08,
+                        top: (size - iconSize) / 2,
                         left: (size - iconSize) / 2,
                         width: iconSize,
                         height: iconSize,

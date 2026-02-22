@@ -61,7 +61,7 @@ export default function HomeScreen() {
         {/* Savings Card */}
         <View className="px-6">
           <SavingsCard
-            savingsLabel="Travel"
+            savingsLabel="Savings on Goals"
             savingsPercentage={50}
             savingsIcon={<CarIcon width={28} height={28} />}
             revenueLabel="Revenue Last Week"
