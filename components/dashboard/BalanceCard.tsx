@@ -1,3 +1,5 @@
+import ExpenseIcon from '@/assets/stroke-icons/Expense.svg';
+import IncomeIcon from '@/assets/stroke-icons/Income.svg';
 import { Text, View } from 'react-native';
 
 interface BalanceCardProps {
@@ -7,19 +9,21 @@ interface BalanceCardProps {
 
 export function BalanceCard({ totalBalance, totalExpense }: BalanceCardProps) {
     return (
-        <View className="flex-row justify-between px-1">
-            <View>
-                <View className="flex-row items-center gap-1 mb-1">
-                    <Text className="text-xs text-gray-600">☑ Total Balance</Text>
+        <View className="flex-row  justify-between">
+            <View className="ml-12">
+                <View className="flex-row items-center gap-1.5 mb-1 ">
+                    <IncomeIcon width={14} height={14} color="#FFFFFF" />
+                    <Text className="text-xs text-white/80">Total Balance</Text>
                 </View>
-                <Text className="text-2xl font-bold text-fin-brand">{totalBalance}</Text>
+                <Text className="text-2xl font-bold text-white">{totalBalance}</Text>
             </View>
-            <View className="border-l border-gray-300 mx-4" />
-            <View>
-                <View className="flex-row items-center gap-1 mb-1">
-                    <Text className="text-xs text-gray-600">☑ Total Expense</Text>
+            <View className="border-l border-white/30 mx-4" />
+            <View className="mr-12">
+                <View className="flex-row items-center gap-1.5 mb-1">
+                    <ExpenseIcon width={14} height={14} color="#FFFFFF" />
+                    <Text className="text-xs text-white/80">Total Expense</Text>
                 </View>
-                <Text className="text-2xl font-bold text-fin-red">{totalExpense}</Text>
+                <Text className="text-2xl font-bold text-fin-danger-red">{totalExpense}</Text>
             </View>
         </View>
     );

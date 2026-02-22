@@ -8,11 +8,11 @@ export default function WelcomeScreen() {
     const router = useRouter();
 
     return (
-        <SafeAreaView className="flex-1 bg-fin-light">
+        <SafeAreaView className="flex-1 bg-fin-light-blue">
             <View className="flex-1 items-center justify-center px-8">
                 {/* Logo section */}
                 <View className="items-center mb-8">
-                    <Logo size="lg" color="#1572F1" />
+                    <Logo size="lg" color="#0068FF" />
                     <Text className="text-gray-500 text-sm text-center mt-4 leading-5">
                         Lorem ipsum dolor sit amet, consectetur{'\n'}adipiscing elit, sed do eiusmod.
                     </Text>
@@ -30,7 +30,7 @@ export default function WelcomeScreen() {
                         variant="secondary"
                         onPress={() => { }}
                     />
-                    <Text className="text-fin-brand text-sm font-semibold text-center mt-2">
+                    <Text className="text-fin-primary-blue text-sm font-semibold text-center mt-2">
                         Forgot Password?
                     </Text>
                 </View>

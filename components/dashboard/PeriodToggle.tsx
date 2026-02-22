@@ -16,7 +16,7 @@ export function PeriodToggle({ active, onSelect }: PeriodToggleProps) {
                 <Pressable
                     key={period}
                     onPress={() => onSelect(period)}
-                    className={`px-6 py-2.5 rounded-full ${active === period ? 'bg-fin-brand' : 'bg-transparent'
+                    className={`px-6 py-2.5 rounded-full ${active === period ? 'bg-fin-primary-blue' : 'bg-transparent'
                         }`}
                 >
                     <Text

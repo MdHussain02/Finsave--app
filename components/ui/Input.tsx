@@ -25,7 +25,7 @@ export function Input({
     return (
         <View className={`mb-4 ${className}`}>
             <Text className="text-sm font-semibold text-gray-800 mb-2">{label}</Text>
-            <View className="flex-row items-center border border-primary-200 rounded-full px-5 py-3 bg-white">
+            <View className="flex-row items-center border border-fin-main-blue rounded-full px-5 py-3 bg-white">
                 <TextInput
                     className="flex-1 text-base text-gray-800"
                     placeholder={placeholder}

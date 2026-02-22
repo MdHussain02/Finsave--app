@@ -1,3 +1,4 @@
+import CheckIcon from '@/assets/stroke-icons/check.svg';
 import { Text, View } from 'react-native';
 
 interface ProgressBarProps {
@@ -6,24 +7,74 @@ interface ProgressBarProps {
     message?: string;
 }
 
-export function ProgressBar({ percentage, total, message }: ProgressBarProps) {
+export function ProgressBar({ percentage = 50, total, message }: ProgressBarProps) {
+    const barHeight = 30;
+    const radius = barHeight / 2;
+
     return (
-        <View className="mt-3">
-            <View className="flex-row items-center">
-                <View className="bg-fin-brand rounded-full px-3 py-1 z-10">
-                    <Text className="text-white text-xs font-bold">{percentage}%</Text>
+        <View style={{ marginTop: 12, marginHorizontal: 20 }}>
+            {/* Layered progress bar */}
+            <View style={{ height: barHeight, position: 'relative' }}>
+                {/* Layer 1: White capsule background (no children = clean render) */}
+                <View
+                    style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: radius,
+                        elevation: 1,
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 1 },
+                        shadowOpacity: 0.1,
+                        shadowRadius: 2,
+                    }}
+                />
+
+                {/* Layer 2: Dark filled pill */}
+                <View
+                    style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        bottom: 0,
+                        width: `${Math.max(percentage, 20)}%`,
+                        backgroundColor: '#091930',
+                        borderRadius: radius,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        zIndex: 2,
+                        elevation: 2,
+                    }}
+                >
+                    <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>
+                        {percentage}%
+                    </Text>
                 </View>
-                <View className="flex-1 h-8 bg-white rounded-full -ml-2 flex-row items-center justify-end pr-3">
-                    <View
-                        className="absolute left-0 top-0 bottom-0 bg-primary-100 rounded-full"
-                        style={{ width: `${percentage}%` }}
-                    />
-                    <Text className="text-xs font-semibold text-gray-700">{total}</Text>
+
+                {/* Layer 3: Total text on the right */}
+                <View
+                    style={{
+                        position: 'absolute',
+                        top: 0,
+                        right: 16,
+                        bottom: 0,
+                        justifyContent: 'center',
+                        zIndex: 1,
+                    }}
+                >
+                    <Text style={{ color: '#091930', fontSize: 14, fontWeight: '600' }}>
+                        {total}
+                    </Text>
                 </View>
             </View>
+
             {message && (
-                <View className="flex-row items-center mt-2 gap-1">
-                    <Text className="text-xs text-gray-600">☑ {message}</Text>
+                <View className="flex-row items-center justify-center mt-3 gap-1.5">
+                    <CheckIcon width={14} height={14} color="#FFFFFF" />
+                    <Text className="text-md text-white/90">{message}</Text>
                 </View>
             )}
         </View>

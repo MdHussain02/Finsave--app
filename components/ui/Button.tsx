@@ -20,15 +20,15 @@ export function Button({
     const baseClasses = 'w-full py-4 rounded-full items-center justify-center';
 
     const variantClasses = {
-        primary: 'bg-fin-brand',
-        secondary: 'bg-primary-100',
-        outline: 'bg-transparent border border-fin-brand',
+        primary: 'bg-fin-primary-blue',
+        secondary: 'bg-fin-light-blue',
+        outline: 'bg-transparent border border-fin-primary-blue',
     };
 
     const textClasses = {
         primary: 'text-white text-lg font-bold',
-        secondary: 'text-fin-brand text-lg font-bold',
-        outline: 'text-fin-brand text-lg font-bold',
+        secondary: 'text-fin-primary-blue text-lg font-bold',
+        outline: 'text-fin-primary-blue text-lg font-bold',
     };
 
     return (
@@ -38,7 +38,7 @@ export function Button({
             className={`${baseClasses} ${variantClasses[variant]} ${disabled ? 'opacity-50' : ''} active:opacity-80 ${className}`}
         >
             {loading ? (
-                <ActivityIndicator color={variant === 'primary' ? '#fff' : '#1572F1'} />
+                <ActivityIndicator color={variant === 'primary' ? '#fff' : '#0068FF'} />
             ) : (
                 <Text className={textClasses[variant]}>{title}</Text>
             )}

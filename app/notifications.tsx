@@ -21,10 +21,10 @@ function NotificationItem({ icon, iconBg, title, description, time, highlight }:
                 <Text className="text-base font-bold text-gray-900">{title}</Text>
                 <Text className="text-sm text-gray-500 mt-0.5">{description}</Text>
                 {highlight && (
-                    <Text className="text-sm text-fin-brand font-semibold mt-0.5">{highlight}</Text>
+                    <Text className="text-sm text-fin-primary-blue font-semibold mt-0.5">{highlight}</Text>
                 )}
             </View>
-            <Text className="text-xs text-fin-brand ml-2 mt-1">{time}</Text>
+            <Text className="text-xs text-fin-primary-blue ml-2 mt-1">{time}</Text>
         </View>
     );
 }
@@ -39,11 +39,11 @@ export default function NotificationsScreen() {
     const router = useRouter();
 
     return (
-        <SafeAreaView className="flex-1 bg-fin-cyan">
+        <SafeAreaView className="flex-1 bg-fin-light-blue">
             {/* Header */}
             <View className="flex-row items-center justify-between px-6 py-4">
                 <Pressable onPress={() => router.back()} className="active:opacity-70">
-                    <Text className="text-fin-brand text-2xl">←</Text>
+                    <Text className="text-fin-primary-blue text-2xl">←</Text>
                 </Pressable>
                 <Text className="text-xl font-bold text-gray-900">Notification</Text>
                 <View className="w-10 h-10 rounded-full bg-white items-center justify-center">
@@ -56,14 +56,14 @@ export default function NotificationsScreen() {
                 <SectionHeader title="Today" />
                 <NotificationItem
                     icon="🔔"
-                    iconBg="bg-primary-100"
+                    iconBg="bg-fin-light-blue"
                     title="Reminder!"
                     description="Set up your automatic savings to meet your savings goal..."
                     time="17:00 - April 24"
                 />
                 <NotificationItem
                     icon="⭐"
-                    iconBg="bg-primary-100"
+                    iconBg="bg-fin-light-blue"
                     title="New Update"
                     description="Set up your automatic savings to meet your savings goal..."
                     time="17:00 - April 24"
@@ -73,7 +73,7 @@ export default function NotificationsScreen() {
                 <SectionHeader title="Yesterday" />
                 <NotificationItem
                     icon="💲"
-                    iconBg="bg-primary-100"
+                    iconBg="bg-fin-light-blue"
                     title="Transactions"
                     description="A new transaction has been registered"
                     highlight="Groceries | Pantry | -$100,00"
@@ -81,7 +81,7 @@ export default function NotificationsScreen() {
                 />
                 <NotificationItem
                     icon="🔔"
-                    iconBg="bg-primary-100"
+                    iconBg="bg-fin-light-blue"
                     title="Reminder!"
                     description="Set up your automatic savings to meet your savings goal..."
                     time="17:00 - April 24"
@@ -91,14 +91,14 @@ export default function NotificationsScreen() {
                 <SectionHeader title="This Weekend" />
                 <NotificationItem
                     icon="📧"
-                    iconBg="bg-primary-100"
+                    iconBg="bg-fin-light-blue"
                     title="Expense Record"
                     description="We recommend that you be more attentive to your finances."
                     time="17:00 - April 24"
                 />
                 <NotificationItem
                     icon="💲"
-                    iconBg="bg-primary-100"
+                    iconBg="bg-fin-light-blue"
                     title="Transactions"
                     description="A new transaction has been registered"
                     highlight="Food | Dinner | -$70,40"

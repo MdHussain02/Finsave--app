@@ -22,9 +22,9 @@ export default function LoginScreen() {
         >
             <ScrollView className="flex-1" bounces={false}>
                 {/* Top blue section */}
-                <View className="bg-fin-blue pt-16 pb-12 items-center">
+                <View className="bg-fin-main-blue pt-16 pb-12 items-center">
                     <Text className="text-white text-2xl font-bold mb-4">Welcome Back To</Text>
-                    <Logo size="md" color="#091130" />
+                    <Logo size="md" color="#091930" />
                 </View>
 
                 {/* Bottom white form section */}

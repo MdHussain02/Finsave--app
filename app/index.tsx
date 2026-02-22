@@ -14,7 +14,7 @@ export default function SplashScreen() {
     }, []);
 
     return (
-        <View className="flex-1 bg-fin-blue items-center justify-center">
+        <View className="flex-1 bg-fin-main-blue items-center justify-center">
             <Logo size="lg" color="#FFFFFF" />
         </View>
     );
