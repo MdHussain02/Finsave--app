@@ -5,6 +5,9 @@ import { Input } from '@/components/ui/Input';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+const BANNER_COLOR = '#559BFF';
 
 export default function LoginScreen() {
     const router = useRouter();
@@ -16,48 +19,62 @@ export default function LoginScreen() {
     };
 
     return (
-        <KeyboardAvoidingView
-            className="flex-1"
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
-            <ScrollView className="flex-1" bounces={false}>
-                {/* Top blue section */}
-                <View className="bg-fin-main-blue pt-16 pb-12 items-center">
+        <SafeAreaView className="flex-1" style={{ backgroundColor: BANNER_COLOR }} edges={['top']}>
+            <KeyboardAvoidingView
+                className="flex-1"
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
+                {/* Blue Banner — fixed at the top */}
+                <View style={{ backgroundColor: BANNER_COLOR }} className="items-center pt-6 pb-10">
                     <Text className="text-white text-2xl font-bold mb-4">Welcome Back To</Text>
                     <Logo size="md" color="#091930" />
                 </View>
 
-                {/* Bottom white form section */}
-                <View className="bg-white -mt-6 rounded-t-3xl px-8 pt-10 pb-8 flex-1">
-                    <Input
-                        label="User Id Or Email"
-                        placeholder="example.com"
-                        value={email}
-                        onChangeText={setEmail}
-                        keyboardType="email-address"
-                    />
-                    <Input
-                        label="Password"
-                        placeholder="Enter your password"
-                        value={password}
-                        onChangeText={setPassword}
-                        secureTextEntry
-                    />
+                {/* White form section — fills remaining space */}
+                <View
+                    className="flex-1"
+                    style={{
+                        backgroundColor: 'white',
+                        borderTopLeftRadius: 55,
+                        borderTopRightRadius: 55,
+                    }}
+                >
+                    <ScrollView
+                        className="flex-1"
+                        contentContainerStyle={{ paddingHorizontal: 40, paddingTop: 40, paddingBottom: 32 }}
+                        showsVerticalScrollIndicator={false}
+                        bounces={false}
+                    >
+                        <Input
+                            label="User Id Or Email"
+                            placeholder="example.com"
+                            value={email}
+                            onChangeText={setEmail}
+                            keyboardType="email-address"
+                        />
+                        <Input
+                            label="Password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChangeText={setPassword}
+                            secureTextEntry
+                        />
 
-                    <View className="mt-4">
-                        <Button title="Login" onPress={handleLogin} />
-                    </View>
+                        <View className="mt-4">
+                            <Button title="Login" onPress={handleLogin} />
+                        </View>
 
-                    <Text className="text-gray-400 text-sm text-center mt-4">
-                        Forgot Password?
-                    </Text>
+                        <Text className="text-gray-400 text-sm text-center mt-4">
+                            Forgot Password?
+                        </Text>
 
-                    <SocialLogin
-                        onFacebookPress={() => { }}
-                        onGooglePress={() => { }}
-                    />
+                        <SocialLogin
+                            onFacebookPress={() => { }}
+                            onGooglePress={() => { }}
+                        />
+                    </ScrollView>
                 </View>
-            </ScrollView>
-        </KeyboardAvoidingView>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
     );
 }

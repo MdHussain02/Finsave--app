@@ -1,4 +1,7 @@
+import CarIcon from '@/assets/icons/Car.svg';
+import GroceriesIcon from '@/assets/icons/Groceries_light.svg';
 import NotificationIcon from '@/assets/icons/Notification-icon-text-black.svg';
+import RentIcon from '@/assets/icons/Rent_light.svg';
 import { BalanceCard } from '@/components/dashboard/BalanceCard';
 import { PeriodToggle } from '@/components/dashboard/PeriodToggle';
 import { ProgressBar } from '@/components/dashboard/ProgressBar';
@@ -20,77 +23,96 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: BANNER_COLOR }}>
-      <ScrollView className="flex-1" showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-        {/* Blue Banner */}
-        <View style={{ backgroundColor: BANNER_COLOR }} className="pb-8 px-7">
-          {/* Header */}
-          <View className="flex-row justify-between items-center pt-4 pb-2">
-            <View>
-              <Text className="text-xl font-bold text-white">Hi, Welcome Back</Text>
-              <Text className="text-sm text-white/70">Good Morning</Text>
-            </View>
-            <Pressable
-              onPress={() => router.push('/notifications')}
-            >
-              <NotificationIcon width={30} height={30} />
-            </Pressable>
+      {/* Blue Banner */}
+      <View style={{ backgroundColor: BANNER_COLOR }} className="pb-8 px-7">
+        {/* Header */}
+        <View className="flex-row justify-between items-center pt-4 pb-2">
+          <View>
+            <Text className="text-2xl font-bold text-[#091930]">Hi, Welcome Back</Text>
+            <Text className="text-md font-semibold text-[#091930]">Good Morning</Text>
           </View>
-
-          {/* Balance Section */}
-          <View className="py-4">
-            <BalanceCard totalBalance="$7,783.00" totalExpense="-$1,187.40" />
-            <ProgressBar
-              percentage={40}
-              total="$20,000.00"
-              message="30% Of Your Expenses, Looks Good."
-            />
-          </View>
+          <Pressable
+            onPress={() => router.push('/notifications')}
+          >
+            <NotificationIcon width={30} height={30} />
+          </Pressable>
         </View>
 
-        {/* Content area with top border radius — curves into the banner */}
-        <View
-          className="flex-1 pb-5"
-          style={{
-            backgroundColor: PAGE_BG,
-            borderTopLeftRadius: 55,
-            borderTopRightRadius: 55,
-          }}
-        >
-          {/* Savings Card */}
-          <View className="px-6">
-            <SavingsCard
-              savingsLabel={'Savings\nOn Goals'}
-              revenueLabel="Revenue Last Week"
-              revenueAmount="$4,000.00"
-              expenseLabel="Food Last Week"
-              expenseAmount="-$100.00"
-            />
-          </View>
+        {/* Balance Section */}
+        <View className="py-4">
+          <BalanceCard totalBalance="$7,783.00" totalExpense="-$1,187.40" />
+          <ProgressBar
+            percentage={40}
+            total="$20,000.00"
+            message="30% Of Your Expenses, Looks Good."
+          />
+        </View>
+      </View>
 
-          {/* Period Toggle */}
-          <View className="px-6">
-            <PeriodToggle active={activePeriod} onSelect={setActivePeriod} />
-          </View>
+      {/* Content area with top border radius — curves into the banner */}
+      <View
+        className="flex-1 pb-5"
+        style={{
+          backgroundColor: PAGE_BG,
+          borderTopLeftRadius: 55,
+          borderTopRightRadius: 55,
+        }}
+      >
+        {/* Savings Card */}
+        <View className="px-6">
+          <SavingsCard
+            savingsLabel="Travel"
+            savingsPercentage={50}
+            savingsIcon={<CarIcon width={28} height={28} />}
+            revenueLabel="Revenue Last Week"
+            revenueAmount="$4,000.00"
+            expenseLabel="Food Last Week"
+            expenseAmount="-$100.00"
+          />
+        </View>
 
+        {/* Period Toggle */}
+        <View className="px-6">
+          <PeriodToggle active={activePeriod} onSelect={setActivePeriod} />
+        </View>
+
+
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           {/* Recent Transactions */}
-          <View className="px-6 pb-8">
+          <View className="px-10 pb-8">
             <TransactionItem
-              icon="💰"
+              icon={<RentIcon width={50} height={50} />}
               title="Salary"
               time="18:27 - April 30"
               category="Monthly"
               amount="$4,000,00"
             />
             <TransactionItem
-              icon="🛒"
+              icon={<GroceriesIcon width={50} height={50} />}
               title="Groceries"
               time="17:00 - April 24"
-              category="Pantry"
+              category="Groceries"
               amount="-$100,00"
               isExpense
             />
             <TransactionItem
-              icon="🏠"
+              icon={<RentIcon width={50} height={50} />}
+              title="Rent"
+              time="8:30 - April 15"
+              category="Rent"
+              amount="-$674,40"
+              isExpense
+            />
+            <TransactionItem
+              icon={<RentIcon width={50} height={50} />}
+              title="Rent"
+              time="8:30 - April 15"
+              category="Rent"
+              amount="-$674,40"
+              isExpense
+            />
+            <TransactionItem
+              icon={<RentIcon width={50} height={50} />}
               title="Rent"
               time="8:30 - April 15"
               category="Rent"
@@ -98,8 +120,8 @@ export default function HomeScreen() {
               isExpense
             />
           </View>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </View>
+    </SafeAreaView >
   );
 }

@@ -1,3 +1,5 @@
+import FacebookIcon from '@/assets/icons/Facebook.svg';
+import GoogleIcon from '@/assets/icons/Google.svg';
 import { Pressable, Text, View } from 'react-native';
 
 interface SocialLoginProps {
@@ -12,15 +14,14 @@ export function SocialLogin({ onFacebookPress, onGooglePress }: SocialLoginProps
             <View className="flex-row gap-6">
                 <Pressable
                     onPress={onFacebookPress}
-                    className="w-12 h-12 rounded-full border border-gray-300 items-center justify-center active:opacity-70"
                 >
-                    <Text className="text-xl">f</Text>
+                    <FacebookIcon width={34} height={34} />
                 </Pressable>
                 <Pressable
                     onPress={onGooglePress}
-                    className="w-12 h-12 rounded-full border border-gray-300 items-center justify-center active:opacity-70"
+
                 >
-                    <Text className="text-xl">G</Text>
+                    <GoogleIcon width={34} height={34} />
                 </Pressable>
             </View>
         </View>

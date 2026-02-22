@@ -1,7 +1,13 @@
+import Forkandknife from '@/assets/icons/Forkandknife.svg';
+import SalaryIcon from '@/assets/icons/Salary-icon.svg';
+import { CircularProgress } from '@/components/dashboard/CircularProgress';
+import React from 'react';
 import { Text, View } from 'react-native';
 
 interface SavingsCardProps {
     savingsLabel: string;
+    savingsPercentage: number;
+    savingsIcon?: React.ReactNode;
     revenueLabel: string;
     revenueAmount: string;
     expenseLabel: string;
@@ -10,6 +16,8 @@ interface SavingsCardProps {
 
 export function SavingsCard({
     savingsLabel,
+    savingsPercentage,
+    savingsIcon,
     revenueLabel,
     revenueAmount,
     expenseLabel,
@@ -19,10 +27,13 @@ export function SavingsCard({
         <View className="bg-fin-main-blue rounded-3xl p-5 flex-row items-center mt-5 mx-4">
             {/* Savings circle */}
             <View className="items-center mr-4">
-                <View className="w-16 h-16 rounded-full border-4 border-purple-400 items-center justify-center bg-fin-light-blue">
-                    <Text className="text-2xl">🚗</Text>
-                </View>
-                <Text className="text-xs text-white/80 mt-2 text-center font-medium">{savingsLabel}</Text>
+                <CircularProgress
+                    percentage={savingsPercentage}
+                    label=""
+                    icon={savingsIcon}
+                    size={80}
+                />
+                <Text className="text-xs text-white/80 mt-1 font-medium">{savingsLabel}</Text>
             </View>
 
             <View className="border-l border-white/30 h-16 mx-2" />
@@ -30,17 +41,17 @@ export function SavingsCard({
             {/* Revenue and expense */}
             <View className="flex-1 ml-2">
                 <View className="flex-row items-center mb-3">
-                    <Text className="text-lg mr-2">📦</Text>
+                    <SalaryIcon width={24} height={24} color="#FFFFFF" />
                     <View>
-                        <Text className="text-xs text-white/70">{revenueLabel}</Text>
-                        <Text className="text-base font-bold text-white">{revenueAmount}</Text>
+                        <Text className="text-sm ml-2 font-semibold text-[#091930]">{revenueLabel}</Text>
+                        <Text className="text-base ml-2 font-bold text-[#091930]">{revenueAmount}</Text>
                     </View>
                 </View>
                 <View className="flex-row items-center">
-                    <Text className="text-lg mr-2">🍴</Text>
+                    <Forkandknife width={24} height={24} color="#FFFFFF" />
                     <View>
-                        <Text className="text-xs text-white/70">{expenseLabel}</Text>
-                        <Text className="text-base font-bold text-fin-danger-red">{expenseAmount}</Text>
+                        <Text className="text-sm ml-2 font-semibold text-[#091930]">{expenseLabel}</Text>
+                        <Text className="text-base ml-2 font-bold text-fin-danger-red">{expenseAmount}</Text>
                     </View>
                 </View>
             </View>

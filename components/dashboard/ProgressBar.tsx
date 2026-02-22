@@ -73,8 +73,8 @@ export function ProgressBar({ percentage = 50, total, message }: ProgressBarProp
 
             {message && (
                 <View className="flex-row items-center justify-center mt-3 gap-1.5">
-                    <CheckIcon width={14} height={14} color="#FFFFFF" />
-                    <Text className="text-md text-white/90">{message}</Text>
+                    <CheckIcon width={14} height={14} color="#091930" />
+                    <Text className="text-md text-[#091930]">{message}</Text>
                 </View>
             )}
         </View>

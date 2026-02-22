@@ -7,26 +7,54 @@ interface PeriodToggleProps {
     onSelect: (period: Period) => void;
 }
 
+const ACTIVE_BG = '#559BFF';
 const periods: Period[] = ['Daily', 'Weekly', 'Monthly'];
 
 export function PeriodToggle({ active, onSelect }: PeriodToggleProps) {
     return (
-        <View className="flex-row items-center justify-center gap-2 my-4">
-            {periods.map((period) => (
-                <Pressable
-                    key={period}
-                    onPress={() => onSelect(period)}
-                    className={`px-6 py-2.5 rounded-full ${active === period ? 'bg-fin-primary-blue' : 'bg-transparent'
-                        }`}
-                >
-                    <Text
-                        className={`text-sm font-semibold ${active === period ? 'text-white' : 'text-gray-500'
-                            }`}
-                    >
-                        {period}
-                    </Text>
-                </Pressable>
-            ))}
+        <View style={{ marginVertical: 16, paddingHorizontal: 8 }}>
+            <View
+                style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    backgroundColor: '#D6EAFF',
+                    borderRadius: 20,
+                    padding: 6,
+                }}
+            >
+                {periods.map((period) => {
+                    const isActive = active === period;
+                    return (
+                        <Pressable
+                            key={period}
+                            onPress={() => onSelect(period)}
+                            style={{ flex: 1 }}
+                        >
+                            <View
+                                style={{
+                                    backgroundColor: isActive ? ACTIVE_BG : 'rgba(0,0,0,0)',
+                                    borderRadius: 16,
+                                    paddingVertical: 12,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    overflow: 'hidden',
+                                }}
+                            >
+                                <Text
+                                    style={{
+                                        fontSize: 14,
+                                        fontWeight: '600',
+                                        color: isActive ? '#FFFFFF' : '#9CA3AF',
+                                    }}
+                                >
+                                    {period}
+                                </Text>
+                            </View>
+                        </Pressable>
+                    );
+                })}
+            </View>
         </View>
     );
 }
+

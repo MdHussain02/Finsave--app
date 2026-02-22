@@ -1,3 +1,5 @@
+import EyeOffIcon from '@/assets/icons/eye-close-icon.svg';
+import EyeIcon from '@/assets/icons/eye-open-icon.svg';
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
@@ -24,12 +26,12 @@ export function Input({
 
     return (
         <View className={`mb-4 ${className}`}>
-            <Text className="text-sm font-semibold text-gray-800 mb-2">{label}</Text>
-            <View className="flex-row items-center border border-fin-main-blue rounded-full px-5 py-3 bg-white">
+            <Text className="text-base font-bold text-fin-fence-blue mb-2">{label}</Text>
+            <View className="flex-row items-center border border-fin-main-blue rounded-full px-5 py-0.5 bg-fin-light-blue">
                 <TextInput
-                    className="flex-1 text-base text-gray-800"
+                    className="flex-1 text-base text-fin-fence-blue"
                     placeholder={placeholder}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor="#091930"
                     value={value}
                     onChangeText={onChangeText}
                     secureTextEntry={isSecure}
@@ -38,7 +40,7 @@ export function Input({
                 />
                 {secureTextEntry && (
                     <Pressable onPress={() => setIsSecure(!isSecure)} className="ml-2">
-                        <Text className="text-gray-500 text-xl">{isSecure ? '👁️‍🗨️' : '👁️'}</Text>
+                        {isSecure ? <EyeOffIcon width={24} height={24} /> : <EyeIcon width={24} height={24} />}
                     </Pressable>
                 )}
             </View>

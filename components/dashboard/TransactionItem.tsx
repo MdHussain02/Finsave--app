@@ -1,7 +1,8 @@
+import React from 'react';
 import { Text, View } from 'react-native';
 
 interface TransactionItemProps {
-    icon: string;
+    icon: React.ReactNode;
     title: string;
     time: string;
     category: string;
@@ -20,22 +21,22 @@ export function TransactionItem({
     return (
         <View className="flex-row items-center py-3">
             {/* Icon */}
-            <View className="w-12 h-12 rounded-xl bg-fin-light-blue items-center justify-center mr-3">
-                <Text className="text-xl">{icon}</Text>
+            <View className=" items-center justify-center mr-3">
+                {icon}
             </View>
 
             {/* Title & time */}
             <View className="flex-1">
                 <Text className="text-base font-bold text-gray-900">{title}</Text>
-                <Text className="text-xs text-fin-primary-blue">{time}</Text>
+                <View className="flex-row items-center gap-1">
+                    <Text className="text-xs text-fin-primary-blue">{time}</Text>
+                </View>
             </View>
-
             {/* Divider */}
             <View className="border-l border-fin-primary-blue h-8 mx-3" />
-
             {/* Category */}
             <Text className="text-sm text-gray-500 w-16">{category}</Text>
-
+            <View className="border-l border-fin-primary-blue h-8 mx-3" />
             {/* Amount */}
             <Text className={`text-base font-bold ${isExpense ? 'text-fin-danger-red' : 'text-gray-900'}`}>
                 {amount}
