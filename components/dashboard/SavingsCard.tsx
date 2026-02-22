@@ -36,7 +36,7 @@ export function SavingsCard({
                 <Text className="text-xs text-white/80 mt-1 font-medium">{savingsLabel}</Text>
             </View>
 
-            <View className="border-l border-white/30 h-16 mx-2" />
+            <View className="border-l border-white/30 h-16 mx-1" />
 
             {/* Revenue and expense */}
             <View className="flex-1 ml-2">
@@ -47,6 +47,7 @@ export function SavingsCard({
                         <Text className="text-base ml-2 font-bold text-[#091930]">{revenueAmount}</Text>
                     </View>
                 </View>
+
                 <View className="flex-row items-center">
                     <Forkandknife width={24} height={24} color="#FFFFFF" />
                     <View>
